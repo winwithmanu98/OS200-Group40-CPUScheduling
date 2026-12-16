@@ -1,0 +1,9 @@
+{
+  "case_name": "standard",
+  "description": "Three processes with staggered arrivals; useful for comparing preemption.",
+  "processes": [
+    {"pid": "P1", "arrival": 0, "burst": 7},
+    {"pid": "P2", "arrival": 2, "burst": 4},
+    {"pid": "P3", "arrival": 4, "burst": 1}
+  ]
+}

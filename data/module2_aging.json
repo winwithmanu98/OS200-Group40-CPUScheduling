@@ -1,0 +1,5 @@
+[
+  {"pid": "P1", "arrival": 0, "burst": 10, "priority": 1},
+  {"pid": "P2", "arrival": 1, "burst": 2, "priority": 5},
+  {"pid": "P3", "arrival": 9, "burst": 2, "priority": 3}
+]

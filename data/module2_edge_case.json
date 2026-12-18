@@ -1,5 +1,9 @@
-[
-  {"pid": "P1", "arrival": 5, "burst": 3, "priority": 2},
-  {"pid": "P2", "arrival": 20, "burst": 2, "priority": 1},
-  {"pid": "P3", "arrival": 20, "burst": 4, "priority": 1}
-]
+{
+  "case_name": "module2_edge_case",
+  "description": "CPU idle at start, a long idle gap, and two processes arriving together with equal priority.",
+  "processes": [
+    {"pid": "P1", "arrival": 5, "burst": 3, "priority": 2},
+    {"pid": "P2", "arrival": 20, "burst": 2, "priority": 1},
+    {"pid": "P3", "arrival": 20, "burst": 4, "priority": 1}
+  ]
+}

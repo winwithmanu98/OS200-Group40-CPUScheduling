@@ -8,6 +8,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from cpu_scheduling_module import fcfs, sjf, srtf
+from module2_rr_priority import round_robin, priority_aging
 
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -46,6 +47,12 @@ class SchedulerApp:
         self.case_box.pack(side="left", padx=8)
         self.case_box.current(0)
         ttk.Button(top, text="Run comparison", command=self.run_case).pack(side="left")
+        ttk.Label(top, text="Quantum:").pack(side="left", padx=(12, 2))
+        self.quantum_var = tk.StringVar(value="2")
+        ttk.Entry(top, textvariable=self.quantum_var, width=4).pack(side="left")
+        ttk.Label(top, text="Aging interval:").pack(side="left", padx=(12, 2))
+        self.aging_var = tk.StringVar(value="5")
+        ttk.Entry(top, textvariable=self.aging_var, width=4).pack(side="left")
         self.case_description = ttk.Label(root, padding=(12, 0))
         self.case_description.pack(anchor="w")
 
@@ -56,7 +63,7 @@ class SchedulerApp:
 
         self.table = ttk.Treeview(
             root, columns=("algorithm", "wait", "turnaround", "response"),
-            show="headings", height=4,
+            show="headings", height=6,
         )
         for key, title, width in (
             ("algorithm", "Algorithm", 180), ("wait", "Average waiting", 200),
@@ -74,6 +81,10 @@ class SchedulerApp:
         try:
             case = load_case(DATA_DIR / self.case_choice.get())
             results = [(name, algorithm(case["processes"])) for name, algorithm in ALGORITHMS]
+            quantum = int(self.quantum_var.get())
+            aging = int(self.aging_var.get())
+            results.append((f"Round Robin (q={quantum})", round_robin(case["processes"], quantum)))
+            results.append((f"Priority + aging ({aging})", priority_aging(case["processes"], aging)))
         except (OSError, json.JSONDecodeError, ValueError, KeyError) as error:
             messagebox.showerror("Could not run case", str(error))
             return
